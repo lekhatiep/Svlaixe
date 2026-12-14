@@ -347,9 +347,10 @@ namespace SVLaixe.Repositories
                 throw;
             }
 
-            int tenPercent = (int)(totalQuestions * 0.1);
-            int score = (int)((double)correctAnswers / totalQuestions * 100);
-            bool isPassed = score >= (totalQuestions - tenPercent);
+            int tenPercentScore = (int)(totalQuestions * 0.1);
+            int scoreHasToPassed = totalQuestions - tenPercentScore;
+            bool isPassed = correctAnswers >= scoreHasToPassed;
+
             var duration = submissionDto.EndTime - submissionDto.StartTime;
 
             return new ResultExamDto
